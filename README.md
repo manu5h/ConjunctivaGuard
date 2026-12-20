@@ -22,6 +22,8 @@ This repository currently holds the **proof of concept only**. It shows that eac
 
 ## v0.2 update (December 2026): fixes after supervisor review
 
+**Reviewers: start with [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md)**, which maps each review finding to the change and its evidence, and lists what is not done yet.
+
 | Review finding | What changed | Evidence |
 |---|---|---|
 | Router accepted NaN / empty-eyelid inputs as "good quality" | Fail-safe input checks: missing, invalid or out-of-range values always lead to **Reject** | `tests/test_router.py` (first 3 tests are the failed cases), `python scripts/demo_bug_fix.py` |
