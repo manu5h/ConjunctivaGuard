@@ -16,9 +16,32 @@ Supervisor: Mr Guhanathan Poravi
 |---|---|---|
 | Project proposal and ethics declaration | Submitted 5 Nov 2026 | (submitted separately) |
 | **Proof of concept (PoC)** | **Done, 18–22 Nov 2026** | [`poc/`](poc/) |
-| Full implementation | Planned Dec 2026 – Mar 2027 | will be added to this repository |
+| Full implementation | **In progress** (v0.2, Dec 2026) | [`conjunctivaguard/`](conjunctivaguard/), [`tests/`](tests/), [`scripts/`](scripts/) |
 
 This repository currently holds the **proof of concept only**. It shows that each main part of the proposed system can work on real public data and that the parts connect end to end. It is **not** the final system: the calibrated risk estimator, the colour-safety gate, the full damage benchmark, all experiments (E1–E5), the external test on D02 and the web prototype are part of the full implementation.
+
+## v0.2 update (December 2026): fixes after supervisor review
+
+| Review finding | What changed | Evidence |
+|---|---|---|
+| Router accepted NaN / empty-eyelid inputs as "good quality" | Fail-safe input checks: missing, invalid or out-of-range values always lead to **Reject** | `tests/test_router.py` (first 3 tests are the failed cases), `python scripts/demo_bug_fix.py` |
+| Same functions copied in notebooks 05 and 06; no tests | Shared Python package `conjunctivaguard/` (quality, router, repair, damage, calibration, risk) and a pytest suite | `python -m pytest` (35 tests) |
+| Naive brightness fix changed eyelid colour (~20 ΔE00) and broke correct answers | Brightness fix switched off; dark photos are rejected until a colour-safe fix exists | `conjunctivaguard/router.py` |
+| Colour-safety gate not enforced | `correct_glare()` checks the candidate **after** repair: repair area ≤ g_max and untouched-tissue ΔE00 ≤ ε, otherwise refused | `tests/test_repair.py` |
+| No calibration | Temperature scaling (M5) fitted on validation photos only; ECE, Brier, NLL reported | `results/dec_calibration_risk.json` |
+| No learned risk model | First learned risk estimator (M6): logistic regression on quality + calibrated probability + uncertainty, trained with group-separated folds; labels used offline only | `scripts/run_calibration_and_risk.py`, `results/` |
+| Unpinned packages | `requirements.txt` pinned (laptop), `requirements-colab.txt` for GPU notebooks | |
+
+Run everything on a laptop (no GPU, no images needed):
+
+```
+pip install -r requirements.txt
+python -m pytest
+python scripts/demo_bug_fix.py
+python scripts/run_calibration_and_risk.py
+```
+
+Still to do: MC-dropout uncertainty, cross-fitted development predictions for a larger risk-training set, corrected-image risk inside the router, the remaining damage types, baseline/ablation experiments and the locked D02 evaluation (see `CHANGELOG.md`).
 
 ## What ConjunctivaGuard does
 
@@ -68,7 +91,7 @@ All result files (splits, predictions, decisions, thresholds, training histories
 3. Open a notebook in Google Colab, replace `YOUR_D01_FILE_ID` / `YOUR_D03_FILE_ID` with your file IDs, and run the cells top to bottom (Runtime → T4 GPU for notebooks 3 and 5).
 4. Run the notebooks in order (1 → 6): later notebooks read the result files that earlier ones save to `ConjunctivaGuard/poc_outputs` in Google Drive.
 
-Python packages: see [`requirements.txt`](requirements.txt) (all are pre-installed in Colab except `segmentation-models-pytorch`, which notebook 3 installs).
+Python packages: notebooks use [`requirements-colab.txt`](requirements-colab.txt) (Colab already has most of them; notebook 3 installs `segmentation-models-pytorch`). The package, tests and scripts use [`requirements.txt`](requirements.txt).
 
 ## Data and ethics
 
@@ -83,8 +106,14 @@ The PoC notebooks were developed with an AI assistant (Claude, Anthropic) as a c
 ```
 ConjunctivaGuard/
 ├── README.md                     this file
+├── CHANGELOG.md                  what changed in each version
+├── conjunctivaguard/             shared Python package (v0.2)
+├── tests/                        pytest suite
+├── scripts/                      runnable experiments and demos
+├── results/                      results of the scripts (v0.2)
 ├── DATA.md                       datasets, licences, what is and is not stored here
-├── requirements.txt              Python packages used by the PoC
+├── requirements.txt              pinned packages (laptop)
+├── requirements-colab.txt        extra packages for the GPU notebooks
 ├── .gitignore                    keeps datasets, images and model weights out
 └── poc/
     ├── ConjunctivaGuard_PoC_Results_Pack.pdf

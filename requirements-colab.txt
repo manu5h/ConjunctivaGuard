@@ -1,0 +1,8 @@
+# Extra packages for the GPU notebooks (Google Colab). Colab already has torch/torchvision.
+-r requirements.txt
+torch
+torchvision
+segmentation-models-pytorch
+matplotlib
+gdown
+tqdm

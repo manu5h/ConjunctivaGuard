@@ -1,13 +1,9 @@
-# Packages used by the PoC notebooks (Google Colab, Python 3)
-numpy
-pandas
-matplotlib
-pillow
-opencv-python
-scikit-learn
-scikit-image
-torch
-torchvision
-segmentation-models-pytorch
-gdown
-tqdm
+# Core package, tests and scripts (laptop, CPU only). Tested with Python 3.12.
+numpy==2.5.5
+pandas==3.1.2
+pillow==13.0.0
+opencv-python==5.1.0.95
+scikit-image==0.26.0
+scikit-learn==1.9.1
+scipy==1.18.1
+pytest==9.2.0

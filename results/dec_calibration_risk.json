@@ -1,0 +1,96 @@
+{
+ "temperature": 6.40295812475812,
+ "threshold_raw": 0.26,
+ "threshold_calibrated": 0.4592513059618409,
+ "calibration": {
+  "val": {
+   "n": 600,
+   "ECE_before": 0.2366641627573834,
+   "ECE_after": 0.09496538286944553,
+   "Brier_before": 0.2552307695332736,
+   "Brier_after": 0.2094524966650748,
+   "NLL_before": 1.3244418977983394,
+   "NLL_after": 0.6108228019753119,
+   "same_yes_no_answers": true
+  },
+  "test": {
+   "n": 750,
+   "ECE_before": 0.26869613791770797,
+   "ECE_after": 0.04456756785707282,
+   "Brier_before": 0.2999540445500339,
+   "Brier_after": 0.22370171410742593,
+   "NLL_before": 1.5493396394355308,
+   "NLL_after": 0.641814018606314,
+   "same_yes_no_answers": true
+  }
+ },
+ "risk": {
+  "features": [
+   "glare_share",
+   "brightness",
+   "sharpness",
+   "sharp_missing",
+   "p_cal",
+   "uncertainty",
+   "margin"
+  ],
+  "dev_error_rate": 0.29333333333333333,
+  "test_error_rate": 0.3586666666666667,
+  "dev_oof_error_AUROC": {
+   "learned_risk": 0.495309819897084,
+   "quality_only": 0.4338014579759863
+  },
+  "test": {
+   "learned_risk (quality + confidence)": {
+    "error_AUROC": 0.5875769964989296,
+    "AURC": 0.2864209816341909,
+    "accuracy_at_PoC_coverages": {
+     "answer_everything": 0.6413333333333333,
+     "reject_only": 0.735,
+     "acr_rules": 0.6930455635491607
+    }
+   },
+   "confidence_only (margin)": {
+    "error_AUROC": 0.6083090525469708,
+    "AURC": 0.28145512077481627,
+    "accuracy_at_PoC_coverages": {
+     "answer_everything": 0.6413333333333333,
+     "reject_only": 0.755,
+     "acr_rules": 0.7194244604316546
+    }
+   },
+   "quality_only (learned)": {
+    "error_AUROC": 0.4879162834553169,
+    "AURC": 0.3871380008730991,
+    "accuracy_at_PoC_coverages": {
+     "answer_everything": 0.6413333333333333,
+     "reject_only": 0.5900000000000001,
+     "acr_rules": 0.6354916067146283
+    }
+   },
+   "random (reference)": {
+    "error_AUROC": 0.4709673929004784,
+    "AURC": 0.37070898860817986,
+    "accuracy_at_PoC_coverages": {
+     "answer_everything": 0.6413333333333333,
+     "reject_only": 0.615,
+     "acr_rules": 0.6211031175059952
+    }
+   }
+  },
+  "coefficients": {
+   "glare_share": 0.0009969221790660726,
+   "brightness": -0.1432675726314785,
+   "sharpness": 0.12925507391743393,
+   "sharp_missing": 0.0,
+   "p_cal": 0.4432209662367165,
+   "uncertainty": -0.49083038863840295,
+   "margin": -1.0400922859263118
+  },
+  "test_AURC_diff_learned_minus_confidence_CI95": [
+   -0.05499051562237717,
+   0.056171715563428225
+  ]
+ },
+ "notes": "Exploratory: the D01 test split was already viewed in the PoC; nothing here was tuned on it. Uncertainty is a placeholder (entropy of the calibrated probability) until MC dropout is added. Versions of one eyelid are related, so CIs resample photo groups."
+}
