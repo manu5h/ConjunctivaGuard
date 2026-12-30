@@ -1,0 +1,13 @@
+{
+ "files": 4262,
+ "passed": 4262,
+ "pass_rate": 1.0,
+ "reject_reasons": {},
+ "profile": {
+  "min_px": 200,
+  "min_frac": 0.05,
+  "max_frac": 0.8,
+  "min_largest_share": 0.9,
+  "max_pieces": 3
+ }
+}
