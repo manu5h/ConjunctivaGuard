@@ -26,16 +26,28 @@ def poc_decide(q, T):
 
 
 nan = float("nan")
+GOOD = {"glare_share": 0.0, "brightness": 60.0, "sharpness": 10.0, "tissue_px": 5000, "valid": True}
+nogood = dict(GOOD); del nogood["valid"]
 empty = quality_profile(np.zeros((50, 50, 3), np.uint8), np.zeros((50, 50), bool))
 cases = [
-    ("Valid good photo", {"glare_share": 0.0, "brightness": 60.0, "sharpness": 10.0}),
-    ("Unknown sharpness (NaN)", {"glare_share": 0.0, "brightness": 60.0, "sharpness": nan}),
-    ("All quality values NaN", {"glare_share": nan, "brightness": nan, "sharpness": nan}),
+    ("Valid good photo", GOOD),
+    ("Unknown sharpness (NaN)", {**GOOD, "sharpness": nan}),
+    ("All quality values NaN", {**GOOD, "glare_share": nan, "brightness": nan, "sharpness": nan}),
     ("Empty eyelid mask", empty),
+    # v0.3 (DEC-003): defects found in the 21 Dec review
+    ("Zero-pixel ROI, valid=True", {**GOOD, "tissue_px": 0}),
+    ("valid = np.False_", {**GOOD, "valid": np.False_}),
+    ("Missing validity flag", nogood),
+    ("Inconsistent thresholds", (GOOD, {**T, "G_ACCEPT": 0.5})),
+    ("String threshold", (GOOD, {**T, "S_LOW": "7.18"})),
 ]
-print(f"{'Case':28s} | {'PoC (before)':14s} | v0.2 (after)")
+print(f"{'Case':28s} | {'PoC (before)':14s} | v0.3 (after)")
 print("-" * 90)
 for name, q in cases:
-    old = poc_decide(q, T)[0]
-    new, why = decide(q, T)
+    q, TT = q if isinstance(q, tuple) else (q, T)
+    try:
+        old = poc_decide(q, TT)[0]
+    except Exception as e:  # noqa: BLE001
+        old = f"CRASH {type(e).__name__}"
+    new, why = decide(q, TT)
     print(f"{name:28s} | {old:14s} | {new}  ({why})")

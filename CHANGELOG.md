@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.3 (30 December 2026): DEC-003 fail-closed contracts
+
+**Fixed (defects from the 21 Dec review; each has a regression test in `tests/test_contracts_dec003.py`)**
+- Zero-pixel ROI with `valid=True` was accepted → `tissue_px` must be a number ≥ 200, else Reject.
+- `valid=np.False_` was accepted → the flag must be exactly `True` / `np.True_`.
+- Missing validity flag was accepted → Reject.
+- Inconsistent thresholds were accepted → need 0 ≤ G_ACCEPT ≤ G_MAX ≤ 1, 0 ≤ B_FIX_MIN ≤ B_LOW ≤ 100, S_LOW ≥ 0.
+- String threshold raised `TypeError` → quality values and thresholds must be real numbers (no str, bool, None, NaN, inf); `decide()` never raises.
+- Negative temperature reversed probabilities → `CalibrationInputError` unless T is finite and > 0.
+- Out-of-range probability was silently clipped → `CalibrationInputError` for values outside [0, 1], NaN or inf (exact 0 and 1 allowed).
+
 ## v0.2 (December 2026): after supervisor review
 
 **Fixed**

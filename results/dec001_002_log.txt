@@ -1,0 +1,9 @@
+[OK]   M4_effnet_b0.pt  16335573 bytes  sha256=756e33e8ee10e6b7...
+[OK]   M2_eyelid_linknet.pt  87276867 bytes  sha256=ec24ab799efda0e2...
+[OK]   D01_Ghana.zip  45875429 bytes  sha256=58ff8503fbb3d682...
+Environment: {"python": "3.12.7", "platform": "Windows-11-10.0.26300-SP0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "segmentation_models_pytorch": "0.6.0", "numpy": "2.5.5", "pandas": "3.1.2", "cuda_available": false, "device_used": "cpu"}
+[OK]   M4 EfficientNet-B0 loaded strictly; dummy p=0.2450
+[OK]   M2 LinkNet-ResNet34 loaded strictly; output shape [1, 1, 384, 288]
+Clean val/test rows: 135 | found locally: 135
+DEC-002 replay: {"rows": 135, "threshold": 0.26, "all_finite": true, "max_abs_diff_vs_poc": 2.7533898620590858e-05, "mean_abs_diff_vs_poc": 3.107469105738346e-06, "answer_agreement": 1.0}
+GATE: PASS: assets recovered, image-level work may proceed

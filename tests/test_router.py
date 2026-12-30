@@ -4,7 +4,8 @@ import numpy as np
 from conjunctivaguard.quality import quality_profile
 from conjunctivaguard.router import decide
 
-GOOD = {"glare_share": 0.0, "brightness": 60.0, "sharpness": 10.0}
+GOOD = {"glare_share": 0.0, "brightness": 60.0, "sharpness": 10.0,
+        "tissue_px": 5000, "valid": True, "invalid_reason": None}   # complete profile (v0.3 contract)
 NAN = float("nan")
 
 

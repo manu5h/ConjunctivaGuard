@@ -1,0 +1,52 @@
+{
+ "created": "2026-12-30T22:49:36",
+ "assets": {
+  "M4_effnet_b0.pt": {
+   "path": "models\\M4_effnet_b0.pt",
+   "bytes": 16335573,
+   "sha256": "756e33e8ee10e6b77337f0bc15cefaacdd1f6cb9a0044135befbf6caec0e2a7d"
+  },
+  "M2_eyelid_linknet.pt": {
+   "path": "models\\M2_eyelid_linknet.pt",
+   "bytes": 87276867,
+   "sha256": "ec24ab799efda0e2f8594295a53a08713e351ede76c8b7e0b4316a6fac2cea99"
+  },
+  "D01_Ghana.zip": {
+   "path": "data\\D01_Ghana.zip",
+   "bytes": 45875429,
+   "sha256": "58ff8503fbb3d682e067c49b2871efcd4f3f58934fc078464b63e3752c7b7228"
+  }
+ },
+ "environment": {
+  "python": "3.12.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "torch": "2.16.0+cpu",
+  "torchvision": "0.29.2+cpu",
+  "segmentation_models_pytorch": "0.6.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "cuda_available": false,
+  "device_used": "cpu"
+ },
+ "load_checks": {
+  "M4_load_strict": true,
+  "M4_dummy_forward_finite": true,
+  "M2_load_strict": true,
+  "M2_dummy_forward_shape": [
+   1,
+   1,
+   384,
+   288
+  ],
+  "M2_dummy_forward_finite": true
+ },
+ "dec002_replay": {
+  "rows": 135,
+  "threshold": 0.26,
+  "all_finite": true,
+  "max_abs_diff_vs_poc": 2.7533898620590858e-05,
+  "mean_abs_diff_vs_poc": 3.107469105738346e-06,
+  "answer_agreement": 1.0
+ },
+ "gate": "PASS: assets recovered, image-level work may proceed"
+}
